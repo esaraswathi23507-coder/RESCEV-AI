@@ -1,0 +1,6 @@
+{
+  "name": "RESCUEV AI",
+  "description": "AI-powered disaster assessment, flood monitoring, and emergency rescue coordination platform for Chennai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

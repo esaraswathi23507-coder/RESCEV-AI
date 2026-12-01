@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #060B1A;
+    color: #F1F5F9;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-20px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(240px) translateX(-18px);
+    opacity: 0;
+  }
+}
+
+@keyframes wave-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes water-rise {
+  0%, 100% {
+    transform: translateY(14px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes boat-cruise {
+  0% {
+    transform: translateX(-120px) translateY(0px) rotate(-1deg);
+  }
+  25% {
+    transform: translateX(60px) translateY(-4px) rotate(1.2deg);
+  }
+  50% {
+    transform: translateX(240px) translateY(1px) rotate(-1.2deg);
+  }
+  75% {
+    transform: translateX(420px) translateY(-3px) rotate(1deg);
+  }
+  100% {
+    transform: translateX(620px) translateY(0px) rotate(-1deg);
+  }
+}
+
+@keyframes beacon-flash-red {
+  0%, 49% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.9);
+  }
+  50%, 100% {
+    opacity: 0.2;
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.2);
+  }
+}
+
+@keyframes beacon-flash-blue {
+  0%, 49% {
+    opacity: 0.2;
+    box-shadow: 0 0 4px rgba(56, 189, 248, 0.2);
+  }
+  50%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.9);
+  }
+}
+
+@keyframes team-patrol-a {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(12px, 8px); }
+}
+
+@keyframes team-patrol-b {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(-10px, 10px); }
+}
+
+@keyframes team-patrol-c {
+  0%, 100% { transform: translate(0px, 0px); }
+  50% { transform: translate(14px, -7px); }
+}
+
+@keyframes live-banner-pulse {
+  0%, 100% {
+    background-color: rgba(220, 38, 38, 0.92);
+    border-color: rgba(248, 113, 113, 0.7);
+  }
+  50% {
+    background-color: rgba(153, 27, 27, 0.95);
+    border-color: rgba(252, 165, 165, 0.95);
+  }
+}
+
+.animate-rain {
+  animation: rain-fall 1.1s linear infinite;
+}
+
+.animate-wave-slow {
+  animation: wave-slide 5.5s linear infinite;
+}
+
+.animate-water-rise {
+  animation: water-rise 6s ease-in-out infinite;
+}
+
+.animate-boat {
+  animation: boat-cruise 9s linear infinite;
+}
+
+.animate-beacon-red {
+  animation: beacon-flash-red 0.9s infinite;
+}
+
+.animate-beacon-blue {
+  animation: beacon-flash-blue 0.9s infinite;
+}
+
+.animate-banner-flash {
+  animation: live-banner-pulse 1.4s ease-in-out infinite;
+}
+
+.paused-anim * {
+  animation-play-state: paused !important;
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: draw-line 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(12px);
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 5s ease-in-out infinite;
+}
+
+@keyframes spin-wind {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-wind {
+  animation: spin-wind 2.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
